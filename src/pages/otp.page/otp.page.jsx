@@ -17,7 +17,7 @@ const OTPPage = () => {
   const [ResendOtp] = useResendOtpMutation();
 
   const [timer, setTimer] = useState(60);
-  const [isActive, setIsActive] = useState(true);                                                                                                                       
+  const [isActive, setIsActive] = useState(true);
 
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
 
@@ -51,6 +51,17 @@ const OTPPage = () => {
     if (e.key === "Backspace" && !otp[index] && index > 0) {
       document.getElementById(`otp-${index - 1}`)?.focus();
     }
+  };
+
+  // Paste poora 6-digit code ek saath
+  const handlePaste = (e) => {
+    const digits = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6);
+    if (!digits) return;
+    e.preventDefault();
+    const next = ["", "", "", "", "", ""];
+    digits.split("").forEach((d, i) => { next[i] = d; });
+    setOtp(next);
+    document.getElementById(`otp-${Math.min(digits.length, 5)}`)?.focus();
   };
 
   const handleVerify = async () => {
@@ -104,8 +115,11 @@ const OTPPage = () => {
 
   return (
     <div className="otp-container">
+      <Link to="/" className="otp-logo">resumeAI<span>.</span></Link>
+
       <div className="otp-card">
         <div className="otp-header">
+          <p className="otp-kicker">Almost there, check your inbox</p>
           <h1 className="otp-title">Verify your identity</h1>
           <p className="otp-subtitle">
             Enter the 6-digit verification code sent to <strong>{email || "your email"}</strong>
@@ -115,13 +129,15 @@ const OTPPage = () => {
         <div className="otp-input-section">
           <label className="otp-label">Security Code</label>
 
-          <div className="otp-input-container">
+          <div className="otp-input-container" onPaste={handlePaste}>
             {otp.map((digit, index) => (
               <input
                 key={index}
                 id={`otp-${index}`}
                 type="text"
-                className="otp-input"
+                inputMode="numeric"
+                autoComplete={index === 0 ? "one-time-code" : "off"}
+                className={`otp-input${digit ? " filled" : ""}`}
                 maxLength="1"
                 value={digit}
                 onChange={(e) => handleChange(index, e.target.value)}
@@ -133,7 +149,7 @@ const OTPPage = () => {
         </div>
 
         <button
-          className="otp-submit-btn enabled"
+          className="otp-submit-btn"
           onClick={handleVerify}
           disabled={isLoading}
           type="button"
@@ -153,19 +169,8 @@ const OTPPage = () => {
             {isActive ? `Resend code in ${timer}s` : "Resend Code"}
           </button>
 
-          <div style={{ marginTop: "16px", paddingTop: "14px", borderTop: "1px solid #e4e4e4" }}>
-            <Link
-              to="/login"
-              style={{
-                fontSize: "13px",
-                fontWeight: "700",
-                color: "#555",
-                textDecoration: "none",
-                display: "inline-block",
-              }}
-            >
-              ← Back to Sign In
-            </Link>
+          <div>
+            <Link to="/login" className="otp-back">← Back to Sign In</Link>
           </div>
         </div>
       </div>

@@ -1,193 +1,137 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap");
 
 .otp-container {
+  --bg: #0e1a2b;
+  --card: #122036;
+  --line: #26364d;
+  --cream: #f4efdc;
+  --tan: #cbbfa4;
+  --muted: #a3afc0;
+  --green: #6fa57e;
+
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: #fafafa;
-  padding: 24px 16px;
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  gap: 28px;
+  padding: 32px 16px;
+  background:
+    radial-gradient(900px 420px at 50% -10%, rgba(203, 191, 164, 0.10), transparent 70%),
+    var(--bg);
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--cream);
+}
+.otp-container *, .otp-container *::before, .otp-container *::after { box-sizing: border-box; }
+
+/* Logo */
+.otp-container .otp-logo {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 26px; font-weight: 700; letter-spacing: -0.01em;
+  color: var(--cream); text-decoration: none;
+}
+.otp-container .otp-logo span { color: var(--green); }
+
+/* Card */
+.otp-container .otp-card {
+  width: 100%; max-width: 440px;
+  padding: 40px 32px 32px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
 }
 
-.otp-card {
-  background-color: #ffffff;
-  border-radius: 12px;
-  border: 1.5px solid #000000;
-  padding: 36px 28px;
-  max-width: 420px;
-  width: 100%;
-  box-sizing: border-box;
-  box-shadow: 6px 6px 0 #000000;
-}
+.otp-container .otp-header { margin: 0 0 28px; text-align: center; }
 
-/* Header Section */
-.otp-header {
-  text-align: center;
-  margin-bottom: 24px;
+.otp-container .otp-kicker {
+  margin: 0 0 6px;
+  font-family: "Caveat", cursive; font-size: 22px; font-weight: 500;
+  color: var(--tan);
 }
-
-.otp-title {
-  margin: 0 0 8px 0;
-  font-size: 26px;
-  font-weight: 800;
-  color: #000000;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+.otp-container .otp-title {
+  margin: 0 0 12px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 34px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--cream);
 }
-
-.otp-subtitle {
+.otp-container .otp-subtitle {
   margin: 0;
-  font-size: 14px;
-  color: #555555;
-  line-height: 1.5;
-  font-weight: 500;
-  word-break: break-all;
+  font-size: 14.5px; line-height: 1.6; color: var(--muted);
+  word-break: break-word;
 }
+.otp-container .otp-subtitle strong { color: var(--cream); font-weight: 600; }
 
-/* Input Section */
-.otp-input-section {
-  margin-bottom: 24px;
+/* Inputs */
+.otp-container .otp-input-section { margin: 0 0 24px; }
+.otp-container .otp-label {
+  display: block; margin: 0 0 12px; text-align: center;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--tan);
 }
+.otp-container .otp-input-container { display: flex; justify-content: center; gap: 10px; }
 
-.otp-label {
-  display: block;
-  font-size: 11px;
-  font-weight: 800;
-  color: #555555;
-  margin-bottom: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.otp-container .otp-input {
+  flex: 1 1 0; min-width: 0; max-width: 54px; height: 60px; padding: 0;
   text-align: center;
-}
-
-.otp-input-container {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-
-.otp-input {
-  width: 48px;
-  height: 56px;
-  font-size: 22px;
-  font-weight: 800;
-  text-align: center;
-  border: 1.5px solid #000000;
-  border-radius: 8px;
-  background-color: #ffffff;
-  color: #000000;
-  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: "Fraunces", Georgia, serif; font-size: 26px; font-weight: 700;
+  color: var(--cream);
+  background: var(--bg);
+  border: 1px solid #2f425c;
+  border-radius: 14px;
   outline: none;
-  font-family: "Bricolage Grotesque", monospace;
+  caret-color: var(--cream);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s, background 0.2s;
 }
-
-.otp-input:focus {
-  border-color: #000000;
-  box-shadow: 3px 3px 0 #000000;
+.otp-container .otp-input:hover { border-color: #46607f; }
+.otp-container .otp-input:focus {
+  border-color: var(--cream);
+  box-shadow: 0 0 0 4px rgba(244, 239, 220, 0.12);
   transform: translateY(-2px);
 }
+.otp-container .otp-input.filled { border-color: var(--tan); background: #16263d; }
 
-.otp-input:hover {
-  border-color: #000000;
-}
-
-/* Submit Button */
-.otp-submit-btn {
-  width: 100%;
-  padding: 13px 20px;
-  font-size: 15px;
-  font-weight: 700;
-  background-color: #000000;
-  color: #ffffff;
-  border: 1.5px solid #000000;
-  border-radius: 8px;
+/* Button */
+.otp-container .otp-submit-btn {
+  width: 100%; padding: 15px 20px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: inherit; font-size: 15px; font-weight: 600;
+  color: var(--bg); background: var(--cream);
+  border: 1px solid var(--cream); border-radius: 999px;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
-
-.otp-submit-btn:hover:not(:disabled) {
+.otp-container .otp-submit-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 24px -8px rgba(244, 239, 220, 0.35);
 }
+.otp-container .otp-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-.otp-submit-btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
+/* Footer */
+.otp-container .otp-footer {
+  margin: 28px 0 0; padding: 22px 0 0;
+  border-top: 1px solid var(--line); text-align: center;
 }
-
-.otp-submit-btn.enabled {
-  background-color: #000000;
-  color: #ffffff;
-  border-color: #000000;
+.otp-container .otp-footer-text { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+.otp-container .otp-resend-btn {
+  padding: 0; margin: 0; background: none; border: 0;
+  font-family: inherit; font-size: 13.5px; font-weight: 600;
+  color: var(--cream); text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer; transition: opacity 0.2s;
 }
+.otp-container .otp-resend-btn:hover:not(:disabled) { opacity: 0.75; }
+.otp-container .otp-resend-btn:disabled { color: #7d8aa0; text-decoration: none; cursor: not-allowed; }
 
-/* Footer Section */
-.otp-footer {
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid #e4e4e4;
-  text-align: center;
+.otp-container .otp-back {
+  display: inline-block; margin-top: 18px;
+  font-size: 13px; font-weight: 500; color: var(--tan); text-decoration: none;
+  transition: color 0.2s;
 }
+.otp-container .otp-back:hover { color: var(--cream); }
 
-.otp-footer-text {
-  margin: 0 0 6px 0;
-  font-size: 13px;
-  color: #666666;
-  font-weight: 500;
-}
-
-.otp-resend-btn {
-  background-color: transparent;
-  border: none;
-  font-size: 13px;
-  font-weight: 700;
-  color: #000000;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  text-decoration: underline;
-  transition: opacity 0.2s;
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
-}
-
-.otp-resend-btn:hover:not(:disabled) {
-  opacity: 0.7;
-}
-
-.otp-resend-btn:disabled {
-  color: #999999;
-  cursor: not-allowed;
-  text-decoration: none;
-}
-
-/* Responsive */
 @media (max-width: 480px) {
-  .otp-card {
-    padding: 26px 18px;
-    box-shadow: 4px 4px 0 #000000;
-  }
-
-  .otp-title {
-    font-size: 22px;
-  }
-
-  .otp-subtitle {
-    font-size: 13px;
-  }
-
-  .otp-input {
-    width: 40px;
-    height: 50px;
-    font-size: 19px;
-  }
-
-  .otp-input-container {
-    gap: 6px;
-  }
+  .otp-container .otp-card { padding: 30px 20px 24px; border-radius: 20px; }
+  .otp-container .otp-title { font-size: 28px; }
+  .otp-container .otp-input-container { gap: 7px; }
+  .otp-container .otp-input { height: 52px; font-size: 22px; border-radius: 12px; }
 }
