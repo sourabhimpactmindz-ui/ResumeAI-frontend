@@ -118,7 +118,6 @@ const OTPPage = () => {
    
       <div className="otp-card">
         <div className="otp-header">
-          <p className="otp-kicker">Almost there, check your inbox</p>
           <h1 className="otp-title">Verify your identity</h1>
           <p className="otp-subtitle">
             Enter the 6-digit verification code sent to <strong>{email || "your email"}</strong>
