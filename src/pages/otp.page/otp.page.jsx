@@ -115,8 +115,7 @@ const OTPPage = () => {
 
   return (
     <div className="otp-container">
-      <Link to="/" className="otp-logo">resumeAI<span>.</span></Link>
-
+   
       <div className="otp-card">
         <div className="otp-header">
           <p className="otp-kicker">Almost there, check your inbox</p>
